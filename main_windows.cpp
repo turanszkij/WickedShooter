@@ -190,6 +190,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 		break;
 	case WM_SETFOCUS:
 		application.is_window_active = true;
+        application.canvas.sdr_white_level = wi::platform::GetSDRWhiteNits(MonitorFromWindow(hWnd, MONITOR_DEFAULTTONEAREST));
 		break;
     case WM_PAINT:
         {
